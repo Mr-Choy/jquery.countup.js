@@ -1,79 +1,64 @@
-# jquery.countup.js
+# CountUp.js
 
-jquery.countup.js is a jQuery plugin that *animates* a number from zero (counting up towards it). It supports counting up:
+CountUp.js is a dependency-free, lightweight JavaScript class that can be used to quickly create animations that display numerical data in a more interesting way.
 
-* integers `12345`
-* floats `0.1234`
-* formatted numbers `1,234,567.00`
+Despite its name, CountUp can count in either direction, depending on the `startVal` and `endVal` params that you pass.
 
-Features:
+CountUp.js supports all browsers.
 
-* Auto-detect for integers, floats or formatted numbers
-* The plugin will also use the number of decimal places the original number is using.
-* Lightweight: ~1kb
-* Minimal setup
+## Features:
 
+* **Lightweight, dependency-free** vanilla JavaScript
+* Count up or down
+* Optionally use easing for a more interesting animation
+* Smart formatting of values
+* MIT License
 
-## Install
+## Usage:
 
-You can use npm or bower.
+**HTML:**
 
-```
-npm install jquery.countup.js
-```
-or
-```
-bower install jquery.countup.js
-```
-
-## Dependencies
-
-Package dependencies: [jquery](https://github.com/jquery/jquery) and [waypoints](https://github.com/imakewebthings/waypoints).
-
-## Usage
-
-### Includes
-
+Give your target element an `id`:
 ```html
-<script src="jquery.min.js"></script>
-<script src="jquery.waypoints.min.js"></script>
-<script src="jquery.countup.min.js"></script>
+<h1 id="myTargetElement"></h1>
 ```
 
-### HTML
+**JavaScript:**
 
+First, include the script:
 ```html
-<span class="counter">1,498,547.00</span>
-<span>$</span><span class="counter">7.99</span>
-<span class="counter">1455455</span>
+<script src="countup.min.js"></script>
 ```
 
-You can use `data-counter-time` and `data-counter-delay`.
-
-```html
-<span class="counter" data-counter-time="5000" data-counter-delay="50">1981</span><br><br><br>
-<span class="counter" data-counter-time="100" data-counter-delay="20">9842</span><br><br><br>
+Then, create a new `CountUp` instance:
+```javascript
+var numAnim = new CountUp(target, startVal, endVal, decimals, duration, options);
+if (!numAnim.error) {
+    numAnim.start();
+} else {
+    console.error(numAnim.error);
+}
 ```
 
-### Jquery
+**Parameters:**
 
-```
-$('.counter').countUp();
-```
+* `target` - id of the html element, or the element itself
+* `startVal` - the value you want to begin at
+* `endVal` - the value you want to arrive at
+* `decimals` - number of decimal places in number, default 0
+* `duration` - duration of animation in seconds, default 2
+* `options` - optional object of options (see below)
 
-**or with extra parameters (default options)**
+**Options:**
 
-```
-$('.counter').countUp({
-    delay: 10,
-    time: 2000
-});
-```
+The `options` object can be used to customize the animation. It can contain the following keys:
 
-* `delay` - The delay in milliseconds per number count up
-* `time` - The total duration of the count up animation
-
-**Note:** These values are overwritten with data elements.
+* `useEasing`: (boolean) - toggle easing, default true
+* `useGrouping`: (boolean) - 1,000,000 vs 1000000, default true
+* `separator`: (string) - character to use as a separator, default `,`
+* `decimal`: (string) - character to use as a decimal, default `.`
+* `prefix`: (string) - optional text before the result, default is empty
+* `suffix`: (string) - optional text after the result, default is empty
 
 ## Social Stuff
 

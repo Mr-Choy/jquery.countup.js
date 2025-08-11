@@ -1,17 +1,12 @@
-var gulp = require('gulp');
-var uglify = require('gulp-uglify');
-var rename = require('gulp-rename');
-var pump = require('pump');
+const { src, dest } = require('gulp');
+const uglify = require('gulp-uglify-es').default;
+const rename = require('gulp-rename');
 
-gulp.task('compress', function(cb) {
-    pump([
-            gulp.src('jquery.countup.js'),
-            uglify(),
-            rename('jquery.countup.min.js'),
-            gulp.dest('.')
-        ],
-        cb
-    );
-});
+function compress() {
+  return src('countup.js')
+    .pipe(uglify())
+    .pipe(rename('countup.min.js'))
+    .pipe(dest('.'));
+}
 
-gulp.task('default', ['compress']);
+exports.default = compress;
